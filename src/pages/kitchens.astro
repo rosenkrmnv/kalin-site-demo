@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  {
+    title: 'Modern Minimalist Kitchen',
+    description: 'Clean lines and premium materials create a sophisticated cooking space',
+    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80',
+    features: ['Custom Cabinetry', 'Quartz Countertops', 'Integrated Appliances'],
+  },
+  {
+    title: 'Rustic Farmhouse Kitchen',
+    description: 'Warm woods and vintage touches for a cozy, inviting atmosphere',
+    image: 'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=800&q=80',
+    features: ['Reclaimed Wood', 'Farmhouse Sink', 'Open Shelving'],
+  },
+  {
+    title: 'Contemporary Urban Kitchen',
+    description: 'Bold contrasts and industrial elements for city living',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+    features: ['Matte Black Hardware', 'Waterfall Island', 'Smart Storage'],
+  },
+  {
+    title: 'Classic European Kitchen',
+    description: 'Timeless elegance inspired by European craftsmanship',
+    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80',
+    features: ['Ornate Moldings', 'Marble Surfaces', 'Brass Accents'],
+  },
+];
+
+const services = [
+  { 
+    title: 'Custom Cabinetry', 
+    desc: 'Tailored storage solutions designed to maximize space and style',
+    icon: '◈'
+  },
+  { 
+    title: 'Island Design', 
+    desc: 'Functional centerpieces that bring family and friends together',
+    icon: '◇'
+  },
+  { 
+    title: 'Full Renovation', 
+    desc: 'Complete kitchen transformations from concept to completion',
+    icon: '○'
+  },
+];
+---
+
+<Layout title="Kitchens" description="Explore our kitchen furniture designs - from modern minimalist to rustic farmhouse. Custom cabinetry, islands, and complete kitchen renovations.">
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <span class="page-label animate-fade-in-up">Our Collection</span>
+      <h1 class="animate-fade-in-up delay-1">Kitchen Design</h1>
+      <p class="page-intro animate-fade-in-up delay-2">
+        The kitchen is the heart of every home. We design spaces where culinary creativity 
+        meets everyday living, crafting kitchens that inspire and endure.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services">
+    <div class="container">
+      <div class="services-grid">
+        {services.map((service, index) => (
+          <div class="service-card" style={`animation-delay: ${0.1 + index * 0.1}s`}>
+            <span class="service-icon">{service.icon}</span>
+            <h3>{service.title}</h3>
+            <p>{service.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Gallery -->
+  <section class="section projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <div class="accent-line"></div>
+        <p>A selection of our recent kitchen designs showcasing various styles and approaches.</p>
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((project, index) => (
+          <article class="project-card" style={`animation-delay: ${0.1 + index * 0.1}s`}>
+            <div class="project-image img-hover-zoom">
+              <img src={project.image} alt={project.title} loading="lazy" />
+            </div>
+            <div class="project-content">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <ul class="project-features">
+                {project.features.map(feature => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Let's Design Your Dream Kitchen</h2>
+        <p>Ready to transform your kitchen into the heart of your home?</p>
+        <a href="/contact" class="btn btn-primary">Schedule a Consultation</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: var(--space-2xl) 0;
+    background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-ivory) 100%);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 80% 50%, rgba(198, 125, 94, 0.1) 0%, transparent 50%);
+  }
+
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-sm);
+  }
+
+  .page-hero h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.125rem;
+    color: var(--color-stone);
+  }
+
+  /* Services */
+  .services {
+    background-color: var(--color-ivory);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .service-card {
+    text-align: center;
+    padding: var(--space-lg);
+    background: var(--color-cream);
+    border: 1px solid var(--color-sand);
+    transition: all var(--transition-base);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(43, 43, 43, 0.08);
+  }
+
+  .service-icon {
+    display: block;
+    font-size: 2rem;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-md);
+  }
+
+  .service-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .service-card p {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+  }
+
+  /* Projects */
+  .projects {
+    background-color: var(--color-cream);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .project-card {
+    background: var(--color-ivory);
+    overflow: hidden;
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(43, 43, 43, 0.1);
+  }
+
+  .project-image {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-content {
+    padding: var(--space-md);
+  }
+
+  .project-content h3 {
+    font-size: 1.375rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .project-content p {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+    margin-bottom: var(--space-sm);
+  }
+
+  .project-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .project-features li {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.375rem 0.75rem;
+    background: var(--color-cream);
+    color: var(--color-stone);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--color-charcoal);
+    padding: var(--space-2xl) 0;
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    color: var(--color-cream);
+    margin-bottom: var(--space-sm);
+  }
+
+  .cta-content p {
+    color: var(--color-sand);
+    margin-bottom: var(--space-lg);
+    font-size: 1.125rem;
+  }
+
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

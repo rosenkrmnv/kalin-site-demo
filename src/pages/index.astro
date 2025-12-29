@@ -1,0 +1,457 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const categories = [
+  {
+    title: 'Kitchens',
+    description: 'Where culinary dreams come to life',
+    href: '/kitchens',
+    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80',
+  },
+  {
+    title: 'Bedrooms',
+    description: 'Sanctuaries of rest and renewal',
+    href: '/bedrooms',
+    image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80',
+  },
+  {
+    title: 'Living Rooms',
+    description: 'Spaces for connection and comfort',
+    href: '/living-rooms',
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80',
+  },
+];
+
+const features = [
+  { number: '15+', label: 'Years of Excellence' },
+  { number: '500+', label: 'Projects Completed' },
+  { number: '98%', label: 'Client Satisfaction' },
+];
+---
+
+<Layout title="Home" description="Avani Furniture Design - Crafting timeless furniture designs for kitchens, bedrooms, and living spaces that transform houses into homes.">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="container hero-content">
+      <span class="hero-label animate-fade-in-up">Bespoke Furniture Design</span>
+      <h1 class="animate-fade-in-up delay-1">
+        Crafting Spaces<br/>
+        <em>That Inspire</em>
+      </h1>
+      <p class="hero-text animate-fade-in-up delay-2">
+        We design and create exceptional furniture pieces that blend artistry with functionality, 
+        transforming your vision into timeless reality.
+      </p>
+      <div class="hero-cta animate-fade-in-up delay-3">
+        <a href="/contact" class="btn btn-primary">Start Your Project</a>
+        <a href="#categories" class="btn btn-outline">Explore Our Work</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Expertise</h2>
+        <div class="accent-line"></div>
+        <p>From concept to creation, we specialize in designing furniture that defines your space.</p>
+      </div>
+      
+      <div class="categories-grid">
+        {categories.map((category, index) => (
+          <a href={category.href} class="category-card img-hover-zoom" style={`animation-delay: ${0.1 + index * 0.15}s`}>
+            <div class="category-image">
+              <img src={category.image} alt={category.title} loading="lazy" />
+            </div>
+            <div class="category-content">
+              <h3>{category.title}</h3>
+              <p>{category.description}</p>
+              <span class="category-link">
+                Explore
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about" id="about">
+    <div class="about-bg"></div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="image-frame">
+            <img 
+              src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=800&q=80" 
+              alt="Craftsman working on furniture"
+              loading="lazy"
+            />
+          </div>
+          <div class="image-accent"></div>
+        </div>
+        
+        <div class="about-content">
+          <span class="about-label">Our Philosophy</span>
+          <h2>Where Craft<br/>Meets Vision</h2>
+          <div class="accent-line" style="margin: var(--space-md) 0;"></div>
+          <p>
+            At Avani, we believe that furniture is more than just functional objects—they're 
+            the silent storytellers of your home. Each piece we design carries intention, 
+            craftsmanship, and a deep understanding of how spaces should feel.
+          </p>
+          <p>
+            Our team of designers and artisans work collaboratively to bring your vision 
+            to life, combining traditional techniques with contemporary aesthetics to create 
+            pieces that stand the test of time.
+          </p>
+          
+          <div class="about-features">
+            {features.map(feature => (
+              <div class="feature">
+                <span class="feature-number">{feature.number}</span>
+                <span class="feature-label">{feature.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Space?</h2>
+        <p>Let's discuss how we can bring your furniture vision to life.</p>
+        <a href="/contact" class="btn btn-primary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      var(--color-ivory) 0%,
+      var(--color-cream) 40%,
+      rgba(212, 200, 188, 0.3) 100%
+    );
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(198, 125, 94, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(122, 139, 122, 0.06) 0%, transparent 40%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--color-terracotta);
+  }
+
+  .hero-text {
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    max-width: 540px;
+    margin-bottom: var(--space-lg);
+    color: var(--color-stone);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: var(--container-padding);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-stone);
+  }
+
+  .scroll-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-stone), transparent);
+  }
+
+  /* Categories */
+  .categories {
+    background-color: var(--color-cream);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .category-card {
+    position: relative;
+    display: block;
+    background: var(--color-ivory);
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+  }
+
+  .category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(43, 43, 43, 0.1);
+  }
+
+  .category-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .category-content {
+    padding: var(--space-md);
+  }
+
+  .category-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .category-content p {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+    margin-bottom: var(--space-sm);
+  }
+
+  .category-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-charcoal);
+    transition: color var(--transition-fast);
+  }
+
+  .category-link svg {
+    transition: transform var(--transition-fast);
+  }
+
+  .category-card:hover .category-link {
+    color: var(--color-terracotta);
+  }
+
+  .category-card:hover .category-link svg {
+    transform: translateX(4px);
+  }
+
+  /* About */
+  .about {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-bg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 200, 188, 0.2));
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .image-frame {
+    position: relative;
+    z-index: 1;
+  }
+
+  .image-frame img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+
+  .image-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 60%;
+    height: 60%;
+    border: 2px solid var(--color-terracotta);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .about-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-terracotta);
+  }
+
+  .about-content h2 {
+    margin-top: var(--space-sm);
+  }
+
+  .about-content p {
+    margin-bottom: var(--space-md);
+    color: var(--color-stone);
+  }
+
+  .about-features {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-sand);
+  }
+
+  .feature {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feature-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    line-height: 1;
+  }
+
+  .feature-label {
+    font-size: 0.8125rem;
+    color: var(--color-stone);
+    margin-top: var(--space-xs);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: var(--color-charcoal);
+    padding: var(--space-2xl) 0;
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    color: var(--color-cream);
+    margin-bottom: var(--space-sm);
+  }
+
+  .cta-content p {
+    color: var(--color-sand);
+    margin-bottom: var(--space-lg);
+    font-size: 1.125rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .categories-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .about-image {
+      max-width: 500px;
+    }
+
+    .image-accent {
+      bottom: -15px;
+      right: -15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-scroll {
+      display: none;
+    }
+
+    .about-features {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+  }
+</style>
+

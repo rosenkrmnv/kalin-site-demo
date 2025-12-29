@@ -1,0 +1,414 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const contactInfo = [
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    title: 'Visit Our Showroom',
+    lines: ['123 Design District', 'San Francisco, CA 94102'],
+  },
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>`,
+    title: 'Call Us',
+    lines: ['+1 (415) 555-1234', 'Mon-Fri: 9am - 6pm'],
+  },
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>`,
+    title: 'Email Us',
+    lines: ['hello@avani.design', 'We reply within 24 hours'],
+  },
+];
+---
+
+<Layout title="Contact" description="Get in touch with Avani Furniture Design. Visit our showroom, call us, or send a message to start your custom furniture project.">
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <span class="page-label animate-fade-in-up">Get in Touch</span>
+      <h1 class="animate-fade-in-up delay-1">Contact Us</h1>
+      <p class="page-intro animate-fade-in-up delay-2">
+        Ready to bring your vision to life? We'd love to hear about your project. 
+        Reach out to schedule a consultation or visit our showroom.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper">
+          <h2>Send Us a Message</h2>
+          <p>Tell us about your project and we'll get back to you within 24 hours.</p>
+          
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Smith" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com" />
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" />
+            </div>
+            
+            <div class="form-group">
+              <label for="project">Project Type</label>
+              <select id="project" name="project" required>
+                <option value="" disabled selected>Select a category</option>
+                <option value="kitchen">Kitchen Design</option>
+                <option value="bedroom">Bedroom Design</option>
+                <option value="living">Living Room Design</option>
+                <option value="full">Full Home Design</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project, timeline, and any specific requirements..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <div class="info-cards">
+            {contactInfo.map(info => (
+              <div class="info-card">
+                <div class="info-icon" set:html={info.icon} />
+                <div class="info-content">
+                  <h3>{info.title}</h3>
+                  {info.lines.map(line => <p>{line}</p>)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Business Hours -->
+          <div class="hours-card">
+            <h3>Showroom Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday - Friday</span><span>9:00 AM - 6:00 PM</span></li>
+              <li><span>Saturday</span><span>10:00 AM - 4:00 PM</span></li>
+              <li><span>Sunday</span><span>By Appointment</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="map-header">
+      <div class="container">
+        <h2>Visit Our Showroom</h2>
+        <p>Experience our craftsmanship firsthand at our San Francisco Design District location.</p>
+      </div>
+    </div>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019281158089!2d-122.39906768468167!3d37.78877397975771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085807ded297e89%3A0x9cfe54971f5d8d5a!2sDesign%20District%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1637186400000!5m2!1sen!2sus"
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Avani Furniture Design Location"
+      ></iframe>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: var(--space-2xl) 0;
+    background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-ivory) 100%);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 80% 50%, rgba(198, 125, 94, 0.1) 0%, transparent 50%);
+  }
+
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-terracotta);
+    margin-bottom: var(--space-sm);
+  }
+
+  .page-hero h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.125rem;
+    color: var(--color-stone);
+  }
+
+  /* Contact Section */
+  .contact-section {
+    background-color: var(--color-ivory);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  /* Contact Form */
+  .contact-form-wrapper h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact-form-wrapper > p {
+    color: var(--color-stone);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-charcoal);
+    background: var(--color-cream);
+    border: 1px solid var(--color-sand);
+    border-radius: 0;
+    transition: all var(--transition-fast);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-terracotta);
+    background: var(--color-ivory);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--color-stone);
+    opacity: 0.7;
+  }
+
+  .form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238B8178' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .contact-form .btn {
+    align-self: flex-start;
+    margin-top: var(--space-sm);
+  }
+
+  /* Contact Info */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .info-card {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-cream);
+    border: 1px solid var(--color-sand);
+    transition: all var(--transition-base);
+  }
+
+  .info-card:hover {
+    transform: translateX(4px);
+    border-color: var(--color-terracotta);
+  }
+
+  .info-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-terracotta);
+  }
+
+  .info-content h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+  }
+
+  .info-content p {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+    line-height: 1.5;
+  }
+
+  /* Hours Card */
+  .hours-card {
+    padding: var(--space-lg);
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+  }
+
+  .hours-card h3 {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-md);
+  }
+
+  .hours-list {
+    list-style: none;
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(212, 200, 188, 0.15);
+    font-size: 0.9375rem;
+  }
+
+  .hours-list li:last-child {
+    border-bottom: none;
+  }
+
+  .hours-list li span:first-child {
+    color: var(--color-sand);
+  }
+
+  /* Map Section */
+  .map-section {
+    background: var(--color-cream);
+  }
+
+  .map-header {
+    text-align: center;
+    padding: var(--space-xl) 0;
+  }
+
+  .map-header h2 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .map-header p {
+    color: var(--color-stone);
+  }
+
+  .map-container {
+    width: 100%;
+    height: 450px;
+    background: var(--color-sand);
+  }
+
+  .map-container iframe {
+    display: block;
+    filter: grayscale(20%) contrast(0.95);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // In a real implementation, you would send this data to your backend
+    // For now, we'll just show a success message
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    console.log('Form submitted:', data);
+    
+    // Show success feedback
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const originalText = btn.textContent;
+    btn.textContent = 'Message Sent!';
+    btn.style.backgroundColor = 'var(--color-sage)';
+    
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.backgroundColor = '';
+      form.reset();
+    }, 3000);
+  });
+</script>
+
